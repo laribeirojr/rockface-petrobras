@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import hashlib
 import html
 import json
 import os
@@ -427,6 +428,26 @@ def build() -> int:
     vals = common_values("en", r, "404.html", "Page not found — RockFace Suite", "This page does not exist.",
                          nav_links([(lbl, r + h) for lbl, h in S["NAV"]]), r)
     pages["404.html"] = fill((SITE / "404.html").read_text(encoding="utf-8"), vals)
+    # every picture, style sheet, script and PDF address carries the version, so a browser or the Pages cache
+    # never keeps an old file under the same name (the logos of 1.3.1 stayed blue until the cache expired)
+    stamp = re.compile(r'((?:src|href|content)="([^"?#]+\.(?:png|webp|ico|svg|jpg|css|js|pdf)))"')
+
+    def stamped(dst: str, text: str) -> str:
+        def one(m):                                     # the file's own fingerprint: changes when the file changes
+            ref = m.group(2)
+            if ref.startswith(SITE_URL):
+                f = OUT / ref[len(SITE_URL):]
+            elif ref.startswith(("http://", "https://", "/")):
+                return m.group(0)                       # another site, or an absolute path (404 page): unchanged
+            else:
+                f = (OUT / dst).parent / ref
+            try:
+                h = hashlib.sha256(f.resolve().read_bytes()).hexdigest()[:10]
+            except OSError:
+                return m.group(0)
+            return f'{m.group(1)}?v={h}"'
+        return stamp.sub(one, text)
+    pages = {dst: stamped(dst, text) for dst, text in pages.items()}
     for dst, text in pages.items():
         (OUT / dst).parent.mkdir(parents=True, exist_ok=True)
         (OUT / dst).write_text(text, encoding="utf-8")
