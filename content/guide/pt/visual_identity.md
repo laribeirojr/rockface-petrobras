@@ -4,7 +4,8 @@
 
 O RockFace pode mostrar as janelas na sua própria identidade ou na identidade da instituição para a qual uma edição foi
 gerada: a logo da instituição no alto de cada programa, as suas cores nas abas, nos ícones, nos botões e nas seleções, e
-o nome da edição na barra de status. As funções, os projetos e os arquivos são os mesmos em qualquer identidade.
+o nome da edição na barra de status, e as logos do RockFace e dos cinco programas nas cores da edição. As funções,
+os projetos e os arquivos são os mesmos em qualquer identidade.
 
 ## Antes de começar
 
@@ -31,13 +32,17 @@ o nome da edição na barra de status. As funções, os projetos e os arquivos s
 O instalador de uma edição traz a sua logo e indica a sua identidade como padrão. A identidade define a paleta da
 interface (janela branca, as cores da instituição nas ações, na aba ativa e na seleção, com o texto sempre com contraste
 de 4,5:1 ou mais) e coloca um cabeçalho acima da faixa de botões ou das barras de ferramentas: a logo à esquerda, o
-programa e o projeto aberto à direita, e uma faixa fina nas cores da instituição.
+programa e o projeto aberto à direita, e uma faixa fina nas cores da instituição. Cada identidade tem o seu
+conjunto de logos: os ícones das janelas e da barra de tarefas, a logo da página inicial, os botões que abrem os
+programas e os atalhos do instalador.
 
 ## Por script
 
 ```python
 print(rf.visual_identity())        # {'current': ..., 'available': [...], 'name': ..., 'edition': ...}
 rf.set_visual_identity("scivelyx") # a identidade própria do RockFace a partir da próxima vez
+rf.logo("atlas", 256)             # o arquivo da logo do Atlas na identidade atual (PNG de 256 px)
+rf.logo("mc", identity="scivelyx")   # a logo do MC na identidade própria do RockFace
 ```
 
 ## Limites e problemas comuns

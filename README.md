@@ -7,7 +7,9 @@ identity (white, with green and yellow details). It is published with GitHub Pag
 
 Every page names RockFace as a LIBRA solution: the LIBRA mark in the header, the "RockFace 1.0 — a LIBRA solution"
 section below the hero, the footer marks and copyright line, the Open Graph image, and the cover and running head of
-the PDF guides. The guide and the PDFs show the current version (1.3.0).
+the PDF guides. The guide and the PDFs show the current version (1.3.1). From 1.3.1 the site, the guide PDFs and the seven
+detailed manuals use the green and yellow logos of the Petrobras edition (`brand/petrobras/` of the RockFace source),
+and the manuals are built there with `tools/build_manuals.py --brand petrobras`.
 
 | Folder | What it holds |
 |---|---|

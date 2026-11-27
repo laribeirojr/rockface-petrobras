@@ -4,7 +4,7 @@
 
 RockFace can show its windows in its own identity or in the identity of the institution an edition was built for:
 the institution's logo at the top of every program, its colours on the tabs, icons, buttons and selections, and the
-name of the edition in the status bar. The functions, the projects and the files are the same in every identity.
+name of the edition in the status bar, and the logos of RockFace and its five programs in the edition's colours. The functions, the projects and the files are the same in every identity.
 
 ## Before you start
 
@@ -31,13 +31,17 @@ name of the edition in the status bar. The functions, the projects and the files
 An edition's installer carries its logo and names its identity as the default. The identity sets the palette of the
 interface (a white window, the institution's colours for actions, the active tab and the selection, with text kept at
 a contrast of 4.5:1 or more) and puts a header above the ribbon or the tool bars: the logo on the left, the program
-and the open project on the right, and a thin band in the institution's colours.
+and the open project on the right, and a thin band in the institution's colours. Each identity has its own set of
+logos: the window and taskbar icons, the logo of the start page, the buttons that open the programs and the
+installer's shortcuts.
 
 ## From a script
 
 ```python
 print(rf.visual_identity())        # {'current': ..., 'available': [...], 'name': ..., 'edition': ...}
 rf.set_visual_identity("scivelyx") # RockFace's own identity from the next start
+rf.logo("atlas", 256)              # the file of Atlas's logo in the current identity (a 256-px PNG)
+rf.logo("mc", identity="scivelyx")   # the MC logo in RockFace's own identity
 ```
 
 ## Limits and common problems
