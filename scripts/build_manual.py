@@ -6,7 +6,7 @@
 
 Needs pandoc (≥ 2.19) and XeLaTeX with the KOMA-Script classes, TeX Gyre Pagella and DejaVu fonts. The parts and
 chapters follow content/guide/contents.json; each page's screenshot follows its first paragraph; links between pages
-become links inside the PDF. Adapted from the SciVelyx Suite manual builder.
+become links inside the PDF.
 
 Petrobras edition: Template 1 "Faixa da marca" — the Petrobras and LIBRA logos on the cover over the
 yellow-and-green band, green headings, a sans-serif face, and RockFace 1.0 named a LIBRA solution on the cover

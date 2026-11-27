@@ -5,8 +5,7 @@
 O RockFace Explorer desenha vários **grupos** de amostras juntos numa classificação ternária — as amostras de cada poço
 no QFR de Folk, cada fácies no QtFL de Dickinson — com os seus símbolos e cores. O seu **gerador de figuras** faz
 figuras de publicação a partir de qualquer atributo da coleção (gráficos cruzados, histogramas, barras, diagramas de
-caixa, curvas contra a profundidade por poço, diagramas ternários), no tamanho de uma revista, e as exporta também
-como projeto do SciVelyx Graphs. Uma **apresentação** reúne figuras, tabelas e galerias de imagens num arquivo do
+caixa, curvas contra a profundidade por poço, diagramas ternários), no tamanho de uma revista. Uma **apresentação** reúne figuras, tabelas e galerias de imagens num arquivo do
 PowerPoint.
 
 ## Antes de começar
@@ -41,8 +40,7 @@ Um projeto com descrições; consultas salvas ajudam (página [RockFace Explorer
 4. **X logarítmico**, **Y logarítmico**, **Nomes das amostras**, **Legenda**, **Só as descrições da consulta**.
 5. **Título**; **Tamanho de revista** (Nature, Elsevier, AAPG, ACS uma ou duas colunas, um slide 16:9) ou **Tamanho
    livre** com **Largura (mm)**, **Altura (mm)** e **Tamanho da fonte (pt)**.
-6. **Exportar…** grava PNG, TIFF, JPEG, SVG, PDF, os dados plotados em CSV, ou um projeto do SciVelyx Graphs
-   (`.scivelyx.json`) para terminar a figura lá.
+6. **Exportar…** grava PNG, TIFF, JPEG, SVG, PDF, os dados plotados em CSV.
 7. **Salvar figura…** a guarda no projeto; **Abrir figura…** desenha de novo uma figura salva com os registros mais
    recentes.
 
@@ -64,8 +62,7 @@ Um projeto com descrições; consultas salvas ajudam (página [RockFace Explorer
 ## Como funciona
 
 Grupos e figuras são recalculados a partir das descrições salvas cada vez que são desenhados; assim, uma figura salva
-mostra sempre os dados mais recentes. As figuras são desenhadas com o Matplotlib a 600 dpi por padrão; o projeto do
-SciVelyx Graphs leva os mesmos dados e estilos, e a figura pode ser terminada no SciVelyx Graphs.
+mostra sempre os dados mais recentes. As figuras são desenhadas com o Matplotlib a 600 dpi por padrão.
 
 ## Por script
 
@@ -74,7 +71,6 @@ wells = [rf.Group(w, rf.Query([rf.Criterion("identification", "well", [w])])) fo
 prj.figure("qfr.pdf", kind="ternary", scheme="folk1980", groups=wells, colour_by="groups")
 phik = prj.figure("phi_k.png", kind="crossplot", x="petrophysics.porosity", y="petrophysics.permeability",
                   log_y=True, colour_by="identification.facies", preset="elsevier-1col")
-prj.figure("phi_k.scivelyx.json", phik)                      # abrir no SciVelyx Graphs
 prj.save_figure("Porosidade e permeabilidade", phik)
 prj.presentation("barita.pptx", ("diagenetic", "constituent", "barite"), figures_=[phik])
 ```

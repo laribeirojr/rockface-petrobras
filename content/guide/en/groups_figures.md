@@ -5,7 +5,7 @@
 RockFace Explorer draws several **groups** of samples together on a ternary classification — the samples of each
 well on Folk's QFR, each facies on Dickinson's QtFL — with their markers and colours. Its **figure generator**
 makes publication figures from any attribute of the collection (crossplots, histograms, bars, box plots, curves
-against depth by well, ternary diagrams), sized for a journal, and exports them also as a SciVelyx Graphs project. A
+against depth by well, ternary diagrams), sized for a journal. A
 **presentation** gathers figures, tables and image galleries into a PowerPoint file.
 
 ## Before you start
@@ -40,8 +40,7 @@ A project with descriptions; saved queries help (page [RockFace Explorer: querie
 4. **Logarithmic X**, **Logarithmic Y**, **Names of the samples**, **Legend**, **Only the descriptions of the query**.
 5. **Title**; **Journal size** (Nature, Elsevier, AAPG, ACS one or two columns, a 16:9 slide) or **Free size** with
    **Width (mm)**, **Height (mm)** and **Font size (pt)**.
-6. **Export…** writes PNG, TIFF, JPEG, SVG, PDF, the plotted data as CSV, or a SciVelyx Graphs project
-   (`.scivelyx.json`) to finish the figure there.
+6. **Export…** writes PNG, TIFF, JPEG, SVG, PDF, the plotted data as CSV.
 7. **Save figure…** keeps it in the project; **Open figure…** draws a saved one again from the latest records.
 
 ### A presentation
@@ -62,8 +61,7 @@ A project with descriptions; saved queries help (page [RockFace Explorer: querie
 ## How it works
 
 Groups and figures are recomputed from the saved descriptions every time they are drawn, so a saved figure always
-shows the latest data. Figures are drawn with Matplotlib at 600 dpi by default; the SciVelyx Graphs project carries
-the same data and styles, so the figure can be finished in SciVelyx Graphs.
+shows the latest data. Figures are drawn with Matplotlib at 600 dpi by default.
 
 ## From a script
 
@@ -72,7 +70,6 @@ wells = [rf.Group(w, rf.Query([rf.Criterion("identification", "well", [w])])) fo
 prj.figure("qfr.pdf", kind="ternary", scheme="folk1980", groups=wells, colour_by="groups")
 phik = prj.figure("phi_k.png", kind="crossplot", x="petrophysics.porosity", y="petrophysics.permeability",
                   log_y=True, colour_by="identification.facies", preset="elsevier-1col")
-prj.figure("phi_k.scivelyx.json", phik)                      # open it in SciVelyx Graphs
 prj.save_figure("Porosity and permeability", phik)
 prj.presentation("barite.pptx", ("diagenetic", "constituent", "barite"), figures_=[phik])
 ```

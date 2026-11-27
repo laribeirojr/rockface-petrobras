@@ -17,7 +17,7 @@ Environment (optional outside CI):
     SITE_ORIGIN     https://laribeirojr.github.io
     SITE_BASE_PATH  /rockface   (empty for a custom domain)
 
-Design adapted from MDraft (MIT, LICENSE-MDraft.txt), through the SciVelyx Suite site.
+Design adapted from MDraft (MIT, LICENSE-MDraft.txt).
 """
 from __future__ import annotations
 
