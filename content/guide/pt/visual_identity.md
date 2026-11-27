@@ -4,7 +4,7 @@
 
 Esta edição mostra os programas na identidade visual da instituição: a sua logo no alto de cada programa, as suas cores
 nas abas, nos ícones, nos botões e nas seleções, o nome da edição na barra de status e na página inicial, e as logos do
-RockFace e dos cinco programas nas cores da edição.
+RockFace, dos cinco programas, da Mio e da janela de scripts nas cores da edição.
 
 ## Antes de começar
 

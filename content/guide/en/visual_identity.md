@@ -4,7 +4,7 @@
 
 This edition shows the programs in the institution's visual identity: its logo at the top of every program, its colours
 on the tabs, icons, buttons and selections, the name of the edition in the status bar and on the start page, and the
-logos of RockFace and its five programs in the edition's colours.
+logos of RockFace, its five programs, Mio and the script window in the edition's colours.
 
 ## Before you start
 
